@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCACO - Cổng thông tin sinh viên UEH</title>
+<meta name="theme-color" content="#005f69">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#005f69; --teal-deep:#00444c; --tint:#e8f2f3; --tint-2:#d6e8ea;
+  --orange:#f17134; --on-orange:#05262b; --burnt:#b04a12;
+  --ink:#10292d; --muted:#4f686d; --line:#cfe0e2; --edge:#9fbcc0;
+  --corner:28px;
+  --font:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:#fff;font-size:16px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* Thanh trên */
+header{background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:10px 32px}
+.brand{display:flex;align-items:center;gap:16px;color:#fff;text-decoration:none}
+.logo-img{height:56px;width:auto;display:block}
+.brand-name{border-left:1px solid rgba(255,255,255,.35);padding-left:16px;line-height:1.2}
+.brand-name b{display:block;font-size:22px;font-weight:800;letter-spacing:.02em}
+.brand-name small{font-size:12.5px;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:rgba(255,255,255,.5)}
+nav a.active{border-bottom-color:var(--orange);font-weight:700}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:0 24px 64px}
+
+/* Trang chủ */
+.hero{padding:44px 0 30px;max-width:740px}
+.hero::before{content:"";display:block;width:56px;height:6px;background:var(--orange);margin-bottom:20px}
+.hero h1{font-size:clamp(32px,5.2vw,52px);line-height:1.06;font-weight:800;letter-spacing:-.025em;color:var(--teal)}
+.hero p{text-wrap:pretty;margin-top:14px;font-size:17px;color:var(--muted);max-width:56ch}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hub .n1{grid-column:1;grid-row:1}.hub .n2{grid-column:2;grid-row:1}.hub .n3{grid-column:3;grid-row:1}
+.hub .n4{grid-column:1;grid-row:2}.hub .n5{grid-column:3;grid-row:2}.hub .n6{grid-column:1/-1;grid-row:3;flex-direction:row;align-items:center;justify-content:flex-start;gap:22px;min-height:110px}
+.hub .n6 .ico{width:44px;height:44px}
+.hub .core{grid-column:2;grid-row:2}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:200px;padding:22px;background:var(--teal);color:#fff;text-decoration:none;border-radius:var(--corner) 0 var(--corner) 0;transition:background-color .15s}
+a.tile:hover{background:var(--teal-deep)}
+.tile .ico{width:38px;height:38px;flex:none}
+.tile h3{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.tile p{font-size:14px;line-height:1.45;margin-top:6px;color:rgba(255,255,255,.9)}
+.tile.core{background:var(--orange);color:var(--on-orange);justify-content:center;align-items:flex-start}
+.tile.core b{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.tile.core span{font-size:14.5px;font-weight:600;margin-top:12px;max-width:22ch;line-height:1.4}
+
+/* Trang mục */
+.page{margin-top:32px;border:1px solid var(--line);border-radius:var(--corner) 0 var(--corner) 0;overflow:hidden;background:#fff}
+.page-head{background:var(--teal);color:#fff;padding:26px 34px 30px}
+.back{display:inline-block;color:#fff;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.45)}
+.back:hover{border-bottom-color:#fff}
+.ph-row{display:flex;align-items:center;gap:14px}
+.ph-row .ico{width:34px;height:34px;flex:none}
+.page-head h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.page-head p{text-wrap:pretty;margin-top:10px;color:rgba(255,255,255,.9);max-width:62ch}
+.page-head .row-tag{color:#fff;margin-top:12px}
+.page-head .row-tag::before{background:var(--orange)}
+.list{padding:8px 34px 30px}
+.row{display:grid;grid-template-columns:1fr auto 20px;align-items:center;gap:18px;padding:20px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row:hover{background:var(--tint);box-shadow:inset 5px 0 0 var(--orange)}
+.row h4{font-size:18px;font-weight:700;color:var(--teal);line-height:1.3}
+.row p{font-size:14.5px;color:var(--muted);margin-top:3px;max-width:68ch}
+.row-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--teal);white-space:nowrap}
+.row-tag::before{content:"";width:8px;height:8px;background:var(--teal);flex:none}
+.row-tag.warn{color:var(--burnt)}
+.row-tag.warn::before{background:var(--orange)}
+.page-head .row-tag.warn{color:#fff}
+.chev{width:20px;height:20px;color:var(--teal)}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin:24px 0 0;padding:22px 26px;background:var(--orange);color:var(--on-orange);text-decoration:none;border-radius:var(--corner) 0 var(--corner) 0}
+.banner h4{font-size:20px;font-weight:800;line-height:1.25}
+.banner p{font-size:14.5px;margin-top:4px;max-width:58ch}
+.banner:hover .btn{background:var(--teal-deep);border-color:var(--teal-deep)}
+
+/* Chi tiết */
+.detail{padding:30px 34px 36px;max-width:800px}
+.detail .lead{font-size:18px;line-height:1.65;margin-bottom:20px;max-width:60ch}
+.detail ul{list-style:none;margin:0 0 28px}
+.detail li{position:relative;padding:11px 0 11px 26px;border-top:1px solid var(--line)}
+.detail li:last-child{border-bottom:1px solid var(--line)}
+.detail li::before{content:"";position:absolute;left:0;top:20px;width:9px;height:9px;background:var(--orange)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.detail .note{font-size:13px;color:var(--muted);margin-top:22px}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:12px 0 12px 0;padding:10px 22px;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+.btn.ghost{background:#fff;color:var(--teal)}
+.btn.ghost:hover{background:var(--tint)}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* Đăng nhập */
+.gate{max-width:480px;padding:30px 34px 36px}
+.gate h3{font-size:24px;font-weight:800;letter-spacing:-.01em;color:var(--teal);line-height:1.2}
+.gate p.sub{color:var(--muted);font-size:15px;margin:8px 0 20px}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:18px}
+.tab{border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--muted);padding:10px 0;margin:0 22px -2px 0;cursor:pointer;border-bottom:4px solid transparent}
+.tab.on{color:var(--teal);border-bottom-color:var(--orange)}
+#gateForm{display:flex;flex-direction:column;gap:6px}
+#gateForm label{font-size:14px;font-weight:600;margin-top:8px}
+#gateForm .btn{margin-top:10px;align-self:flex-start}
+.gate input,.composer input{font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid var(--edge);border-radius:4px;background:#fff;color:var(--ink)}
+.gate input:focus,.composer input:focus{outline:3px solid rgba(0,95,105,.25);border-color:var(--teal)}
+.pw{position:relative;display:flex}
+.pw input{flex:1;min-width:0;padding-right:64px}
+.pw .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--teal);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px 10px}
+.meter{font-size:13px;color:var(--muted);min-height:18px}
+.meter:empty{display:none}
+.err{color:#a3261b;font-size:14px;min-height:20px;margin-top:4px}
+.hint{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* Chat */
+.room-wrap{display:grid;grid-template-columns:230px 1fr;min-height:520px}
+.rooms{background:var(--tint);border-right:1px solid var(--line);padding:18px 0;display:flex;flex-direction:column}
+.rooms .me{font-size:13px;color:var(--muted);padding:0 18px 14px;margin-bottom:8px;border-bottom:1px solid var(--line);word-break:break-all;line-height:1.45}
+.rooms .me b{color:var(--ink);font-size:15px}
+.rooms button.room{border:0;border-left:5px solid transparent;background:none;text-align:left;padding:10px 18px;font:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer}
+.rooms button.room:hover{background:var(--tint-2)}
+.rooms button.room.on{border-left-color:var(--orange);background:#fff;font-weight:700;color:var(--teal)}
+.rooms .out{margin-top:auto;color:var(--muted);font-size:14px}
+.chatcol{display:flex;flex-direction:column;min-height:520px;min-width:0}
+.chatcol h4{padding:16px 22px;border-bottom:1px solid var(--line);color:var(--teal);font-size:18px;font-weight:800;line-height:1.3}
+.chatcol h4 small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.chatcol.drag{outline:3px dashed var(--orange);outline-offset:-8px}
+.feed{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:10px;max-height:400px}
+.bubble{max-width:76%;padding:9px 13px;font-size:15px;line-height:1.5;background:var(--tint);border-radius:14px 14px 14px 2px;align-self:flex-start;overflow-wrap:anywhere}
+.bubble.me{background:var(--teal);color:#fff;border-radius:14px 14px 2px 14px;align-self:flex-end}
+.bubble small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-bottom:2px}
+.bubble .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.bot{background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--orange);border-radius:4px 14px 14px 4px}
+.bubble.bot.typing{color:var(--muted)}
+.botnote{font-size:12px;color:var(--muted);margin-top:6px}
+.aibtn{flex:none;height:42px;padding:0 14px;border:1.5px solid var(--edge);border-radius:4px;background:#fff;color:var(--teal);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.aibtn:hover{background:var(--tint)}
+.aibtn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.composer{display:flex;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0}
+.iconbtn{flex:none;width:42px;height:42px;display:grid;place-items:center;border:1.5px solid var(--edge);border-radius:4px;background:#fff;color:var(--teal);cursor:pointer}
+.iconbtn:hover{background:var(--tint)}
+.iconbtn .ico{width:20px;height:20px}
+.attprev{display:none;gap:8px;flex-wrap:wrap;padding:10px 18px 0}
+.chip{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:4px;padding:6px 8px;font-size:13px;max-width:250px}
+.chip img{width:38px;height:38px;object-fit:cover;border-radius:2px;flex:none}
+.chip .ico{width:24px;height:24px;color:var(--teal);flex:none}
+.chip span{display:flex;flex-direction:column;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip small{color:var(--muted);font-size:11.5px}
+.chip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px;padding:2px 4px}
+.attnote{font-size:13px;color:#a3261b;padding:6px 22px 0;min-height:4px}
+.att-img{display:block;max-width:100%;max-height:260px;border-radius:4px;margin-top:6px;cursor:zoom-in}
+.att.file{display:flex;align-items:center;gap:10px;margin-top:6px;padding:8px 10px;border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;border:1.5px solid var(--line)}
+.att.file:hover{border-color:var(--teal)}
+.att .fi{display:grid;place-items:center;color:var(--teal)}
+.att .fi .ico{width:26px;height:26px}
+.att .fm{display:flex;flex-direction:column;min-width:0;word-break:break-all}
+.att .fm small{opacity:.7;margin:0;font-weight:400}
+.att.gone{font-size:13px;opacity:.8;margin-top:4px}
+.lightbox{position:fixed;inset:0;background:rgba(0,30,35,.88);display:grid;place-items:center;z-index:50;cursor:zoom-out;padding:20px}
+.lightbox img{max-width:95vw;max-height:92vh;border-radius:4px}
+.disclaimer{font-size:12.5px;color:var(--muted);padding:2px 22px 14px}
+
+/* Chân trang */
+footer{background:var(--teal-deep);border-top:5px solid var(--orange);color:rgba(255,255,255,.85);font-size:13.5px;padding:20px 32px}
+
+@media(max-width:760px){
+  header{padding:10px 16px}
+  .brand-name small{display:none}
+  main{padding:0 16px 48px}
+  .hero{padding:32px 0 22px}
+  .hub{grid-template-columns:1fr 1fr}
+  .hub .n1,.hub .n2,.hub .n3,.hub .n4,.hub .n5,.hub .n6{grid-column:auto;grid-row:auto}
+  .hub .core{grid-column:1/-1;grid-row:auto;order:-1;min-height:140px}
+  .hub .n6{flex-direction:column;align-items:stretch;justify-content:space-between;gap:0;min-height:170px}
+  .hub .n6 .ico{width:38px;height:38px}
+  .tile{min-height:170px;padding:18px}
+  nav{width:100%;flex-wrap:nowrap;overflow-x:auto}
+  nav a{white-space:nowrap;flex:none}
+  .page-head,.list,.detail,.gate{padding-left:18px;padding-right:18px}
+  .row{grid-template-columns:1fr 20px;gap:6px 12px}
+  .row .row-tag{grid-column:1;grid-row:2}
+  .row .chev{grid-column:2;grid-row:1}
+  .room-wrap{grid-template-columns:1fr}
+  .rooms{flex-direction:row;flex-wrap:wrap;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+  .rooms .me{width:100%;border-bottom:0;padding:4px 10px;margin:0}
+  .rooms button.room{border-left:0;border-bottom:3px solid transparent;padding:8px 12px}
+  .rooms button.room.on{border-left:0;border-bottom-color:var(--orange)}
+  .rooms .out{margin-top:0}
+  footer{padding:18px 16px}
+}
+@media(max-width:440px){.tile{min-height:150px;padding:14px}.tile h3{font-size:18px}.tile p{font-size:13px}.hub .n6{min-height:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#/" aria-label="UCACO - về trang chủ"><img class="logo-img" alt="UEH University - THE World University Rankings Top 501+ Worldwide" src="data:image/png;base64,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"><div class="brand-name"><b>UCACO</b><small>Ứng dụng sinh viên UEH</small></div></a>
+  <nav id="nav" aria-label="Các mục chính"></nav>
+</header>
+<main id="app"></main>
+<footer>UCACO – dự án dành cho sinh viên UEH. Nội dung hiện là dữ liệu mẫu, cần cập nhật thông tin thực tế.</footer>
+
+<script>
+/* ============ DỮ LIỆU ============ */
+const SECTIONS = {
+  tongquan:{title:"Tổng quan UEH",short:"Kết nối thông tin toàn trường",
+    desc:"Nơi kết nối mọi thông tin về UEH: cơ sở, khu học tập, bản đồ và cộng đồng sinh viên.",
+    items:[
+      {t:"Cơ sở ở Sài Gòn",d:"Cơ sở A (59C Nguyễn Đình Chiểu, Q.3), Cơ sở B (279 Nguyễn Tri Phương, Q.10) và các cơ sở khác của UEH.",tag:"Thông tin cơ sở",
+       more:["Cơ sở A: 59C Nguyễn Đình Chiểu, Quận 3","Cơ sở B: 279 Nguyễn Tri Phương, Quận 10","Các cơ sở khác: cập nhật địa chỉ, giờ mở cửa, số điện thoại"]},
+      {t:"Khu học tập",d:"Thư viện, phòng tự học và không gian học nhóm tại từng cơ sở.",tag:"Học tập",
+       more:["Thư viện và giờ mở cửa","Phòng học nhóm, cách đặt chỗ","Khu tự học yên tĩnh và khu có thể trao đổi"]},
+      {t:"Bản đồ các cơ sở",d:"Xem vị trí các cơ sở và chỉ đường nhanh giữa các cơ sở.",tag:"Bản đồ",
+       more:["Bản đồ tương tác các cơ sở","Chỉ đường từ vị trí hiện tại","Thời gian di chuyển giữa các cơ sở"]},
+      {t:"Thông tin tình nguyện & KTX",d:"Hoạt động tình nguyện, KTX và nhóm hỗ trợ cứu trợ do sinh viên tổ chức.",tag:"Cộng đồng",
+       more:["Lịch hoạt động tình nguyện sắp tới","Thông tin đăng ký KTX","Kêu gọi hỗ trợ, cứu trợ do sinh viên tổ chức"]},
+      {t:"Nhóm trò chuyện",d:"Phòng chat dành riêng cho người có email UEH – trao đổi theo từng chủ đề.",tag:"Chỉ email UEH",go:"#/ketnoi"},
+      {connect:true}
+    ]},
+  hoctap:{title:"Học tập",short:"Kho tài liệu, nơi tự học",
+    desc:"Tài liệu và không gian giúp bạn học hiệu quả hơn.",
+    items:[
+      {t:"Kho tài liệu",d:"Slide, đề cương, đề thi tham khảo được sinh viên chia sẻ theo môn học.",tag:"Tài liệu",
+       more:["Tìm tài liệu theo môn học, khoá, giảng viên","Sinh viên đóng góp và đánh giá tài liệu","Tài liệu ôn thi, đề cương, bài mẫu"]},
+      {t:"Nơi tự học",d:"Danh sách phòng/khu tự học, giờ mở cửa và số chỗ còn trống.",tag:"Không gian",
+       more:["Danh sách khu tự học theo cơ sở","Giờ mở cửa, ổ điện, wifi","Quy định sử dụng"]},
+      {t:"Thông tin học tập phù hợp",d:"Gợi ý môn học, lịch thi và thông báo từ phòng đào tạo theo chương trình của bạn.",tag:"Gợi ý",
+       more:["Thông báo từ phòng đào tạo","Lịch thi, lịch đăng ký môn","Gợi ý lộ trình học theo chương trình"]}
+    ]},
+  vieclam:{title:"Việc làm",short:"Gắn kết sinh viên với doanh nghiệp uy tín",
+    desc:"Cầu nối giữa sinh viên và các doanh nghiệp uy tín.",
+    items:[
+      {t:"Gắn kết sinh viên – doanh nghiệp",d:"Danh sách doanh nghiệp đối tác đã được xác minh uy tín.",tag:"Doanh nghiệp",
+       more:["Doanh nghiệp đối tác được xác minh","Sự kiện, hội thảo, ngày hội việc làm","Cảnh báo tin tuyển dụng không uy tín"]},
+      {t:"Tuyển dụng phù hợp",d:"Tin tuyển dụng, thực tập được gợi ý theo ngành và kỹ năng của bạn.",tag:"Tuyển dụng",
+       more:["Lọc theo ngành, kỹ năng, thời gian","Thực tập, part-time, toàn thời gian","Lưu tin và nhận nhắc hạn nộp hồ sơ"]},
+      {t:"Chia sẻ kinh nghiệm",d:"Kinh nghiệm phỏng vấn, đi thực tập và làm thêm từ các anh chị đi trước.",tag:"Kinh nghiệm",
+       more:["Bài chia sẻ phỏng vấn theo ngành","Kinh nghiệm viết CV, thư xin việc","Hỏi đáp trực tiếp với anh chị khoá trên"]}
+    ]},
+  giaitri:{title:"Giải trí",short:"Ăn uống · Vui chơi · Xả stress",
+    desc:"Thư giãn sau giờ học với những địa điểm quanh các cơ sở.",
+    items:[
+      {t:"Ăn uống",d:"Quán ăn, cà phê giá sinh viên quanh trường.",tag:"Ăn uống",
+       more:["Quán ăn giá sinh viên quanh từng cơ sở","Cà phê học bài, quán có wifi và ổ điện","Đánh giá từ sinh viên"]},
+      {t:"Vui chơi",d:"Địa điểm vui chơi, hoạt động nhóm cuối tuần.",tag:"Vui chơi",
+       more:["Địa điểm vui chơi cho nhóm bạn","Hoạt động cuối tuần, sự kiện CLB","Gợi ý theo ngân sách"]},
+      {t:"Xả stress",d:"Gợi ý thể thao, âm nhạc, không gian yên tĩnh để nạp lại năng lượng.",tag:"Thư giãn",
+       more:["Thể thao, âm nhạc, không gian xanh","Gợi ý nghỉ ngơi trong mùa thi","Nơi chia sẻ khi áp lực học tập"]}
+    ]},
+  dichuyen:{title:"Di chuyển",short:"Cơ sở, bus, tủ đồ",
+    desc:"Đi lại giữa các cơ sở thuận tiện và đúng giờ.",
+    items:[
+      {t:"Đường đi giữa các cơ sở",d:"Hướng dẫn tuyến đường và thời gian di chuyển giữa các cơ sở UEH.",tag:"Cơ sở",
+       more:["Tuyến đường gợi ý giữa các cơ sở","Thời gian di chuyển theo giờ cao điểm","Bãi giữ xe quanh trường"]},
+      {t:"Bus",d:"Tuyến bus đi qua trường, thông tin giờ chạy và cảnh báo hết xe trên tuyến.",tag:"Cảnh báo hết xe",warn:true,
+       more:["Các tuyến bus đi qua trường","Giờ chạy, trạm dừng gần cơ sở","Cảnh báo khi sắp hết chuyến trong ngày"]},
+      {t:"Tủ đồ UEH",d:"Vị trí tủ đồ gửi đồ tại các cơ sở, tình trạng còn/hết tủ.",tag:"Tủ đồ",
+       more:["Vị trí tủ đồ tại từng cơ sở","Tình trạng còn/hết tủ","Quy định và cách sử dụng"]}
+    ]},
+  noio:{title:"Nơi ở",short:"KTX, nhà trọ, hỗ trợ chỗ ở",
+    desc:"Tìm chỗ ở an toàn, phù hợp với sinh viên.",
+    items:[
+      {t:"Ký túc xá",d:"Thông tin đăng ký KTX, giá và tiện ích.",tag:"KTX",
+       more:["Điều kiện và thời gian đăng ký","Mức giá, tiện ích, nội quy","Kinh nghiệm ở KTX từ sinh viên"]},
+      {t:"Nhà trọ gần trường",d:"Danh sách nhà trọ đã được sinh viên đánh giá.",tag:"Nhà trọ",
+       more:["Nhà trọ theo khu vực và mức giá","Đánh giá từ sinh viên đã ở","Lưu ý hợp đồng, đặt cọc"]},
+      {t:"Hỗ trợ chỗ ở",d:"Nhóm kết nối ở ghép và hỗ trợ sinh viên khó khăn.",tag:"Hỗ trợ",
+       more:["Tìm bạn ở ghép","Hỗ trợ sinh viên có hoàn cảnh khó khăn","Liên hệ phòng công tác sinh viên"]}
+    ]}
+};
+const ORDER=["tongquan","hoctap","vieclam","giaitri","dichuyen","noio"];
+const ROOMS=[
+  {id:"chung",name:"Chung UEH",desc:"Trao đổi chung của sinh viên UEH. Bấm \"Hỏi AI\" hoặc gõ @ai trước câu hỏi để trợ lý UCACO trả lời.",welcome:"Chào mừng bạn đến phòng Chung UEH! Bấm \"Hỏi AI\" hoặc gõ @ai trước câu hỏi để trợ lý UCACO trả lời. Hãy giữ trao đổi lịch sự và hữu ích nhé."},
+  {id:"hoctap",name:"Học tập"},
+  {id:"vieclam",name:"Việc làm"},
+  {id:"dichuyen",name:"Di chuyển"},
+  {id:"noio",name:"Nơi ở / KTX"},
+  {id:"yeuthuong",name:"Kết nối yêu thương",desc:"Chia sẻ lời động viên, kêu gọi giúp đỡ và những câu chuyện tử tế trong cộng đồng UEH.",welcome:"Chào mừng đến Kết nối yêu thương. Nơi mọi người cùng chia sẻ lời động viên, hỗ trợ nhau và lan toả những điều tử tế. Hãy nói điều tốt đẹp và giúp đỡ nhau nhé!"}
+];
+const app=document.getElementById("app"), nav=document.getElementById("nav");
+
+/* ============ TIỆN ÍCH ============ */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const UEH_MAIL=/^[a-z0-9._%+-]+@(?:[a-z0-9-]+\.)?ueh\.edu\.vn$/i;   // @ueh.edu.vn hoặc @st.ueh.edu.vn
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let memUser=null;
+const getUser=()=>load("ucaco_user",memUser);
+const setUser=u=>{memUser=u;u?save("ucaco_user",u):(function(){try{localStorage.removeItem("ucaco_user")}catch(e){}})()};
+let curRoom="chung";
+
+/* ============ ĐIỀU HƯỚNG ============ */
+function renderNav(cur){
+  nav.innerHTML='<a href="#/" class="'+(!cur?'active':'')+'">Trang chủ</a>'+
+    ORDER.map(k=>`<a href="#/${k}" class="${cur===k?'active':''}">${SECTIONS[k].title}</a>`).join("")+
+    `<a href="#/ketnoi" class="${cur==='ketnoi'?'active':''}">Kết nối</a>`;
+}
+
+/* ============ BIỂU TƯỢNG ============ */
+const svg=p=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICONS={
+  tongquan:svg('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01"/>'),
+  hoctap:svg('<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>'),
+  vieclam:svg('<rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5h6v2M3 13h18"/>'),
+  giaitri:svg('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
+  dichuyen:svg('<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M7 21v-3M17 21v-3M8 15h.01M16 15h.01"/>'),
+  noio:svg('<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>')
+};
+const CHEV=svg('<path d="M9 5l7 7-7 7"/>').replace('class="ico"','class="chev"');
+const I_IMG=svg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/>');
+const I_CLIP=svg('<path d="M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>');
+const I_DOC=svg('<path d="M6 3h8l5 5v13H6zM14 3v5h5"/>');
+
+/* ============ TRANG CHỦ ============ */
+function home(){
+  const nodes=ORDER.map((k,i)=>{const s=SECTIONS[k];
+    return `<a class="tile n${i+1}" href="#/${k}">${ICONS[k]}<div><h3>${s.title}</h3><p>${s.short}</p></div></a>`}).join("");
+  app.innerHTML=`<section class="hero"><h1>Cổng thông tin sinh viên UEH</h1><p>Học tập, việc làm, di chuyển, nơi ở và giải trí quanh các cơ sở của trường. Chọn một mục để bắt đầu.</p></section>
+    <div class="hub">${nodes}<div class="tile core"><b>UCACO</b><span>Ứng dụng đồng hành cùng sinh viên UEH</span></div></div>`;
+}
+
+/* ============ TRANG MỤC ============ */
+function page(k){
+  const s=SECTIONS[k];
+  const rows=s.items.map((it,i)=>{
+    if(it.connect) return `<a class="banner" href="#/ketnoi"><div><h4>Kết nối thông tin</h4><p>Phòng chat chỉ dành cho sinh viên và giảng viên có email UEH (@st.ueh.edu.vn hoặc @ueh.edu.vn).</p></div><span class="btn">Vào phòng chat</span></a>`;
+    const href=it.go||`#/${k}/${i}`;
+    return `<a class="row" href="${href}"><div><h4>${it.t}</h4><p>${it.d}</p></div><span class="row-tag ${it.warn?"warn":""}">${it.tag}</span>${CHEV}</a>`}).join("");
+  app.innerHTML=`<section class="page"><div class="page-head"><a class="back" href="#/">← Trang chủ</a>
+    <div class="ph-row">${ICONS[k]}<h2>${s.title}</h2></div><p>${s.desc}</p></div><div class="list">${rows}</div></section>`;
+}
+
+/* ============ TRANG CHI TIẾT MỤC NHỎ ============ */
+function detail(k,i){
+  const s=SECTIONS[k], it=s.items[i];
+  if(!it||it.connect){location.hash="#/"+k;return}
+  const list=(it.more||[]).map(x=>`<li>${x}</li>`).join("");
+  app.innerHTML=`<section class="page"><div class="page-head"><a class="back" href="#/${k}">← ${s.title}</a>
+    <h2>${it.t}</h2><span class="row-tag ${it.warn?"warn":""}">${it.tag}</span></div>
+    <div class="detail"><p class="lead">${it.d}</p><ul>${list}</ul>
+    <div class="actions"><a class="btn ghost" href="#/${k}">Quay lại</a><a class="btn" href="#/ketnoi">Hỏi trong phòng chat</a></div>
+    <p class="note">Nội dung mang tính minh hoạ, sẽ được cập nhật dữ liệu thực tế.</p></div></section>`;
+}
+
+/* ============ KẾT NỐI THÔNG TIN (CHAT CHỈ EMAIL UEH) ============ */
+function connect(){
+  const u=getUser();
+  if(!u||!u.auth||!UEH_MAIL.test(u.email)) return gate("login");
+  chatView();
+}
+/* ---- Tài khoản + mật khẩu (bản demo, lưu trong trình duyệt) ---- */
+const memAccounts={};
+const getAccounts=()=>load("ucaco_accounts",memAccounts)||{};
+function putAccount(email,acc){const a=getAccounts();a[email]=acc;Object.assign(memAccounts,a);save("ucaco_accounts",a)}
+const fails={};
+function newSalt(){const a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<12;i++)a[i]=Math.floor(Math.random()*256)}return Array.from(a).map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function hashPw(pw,salt){
+  try{
+    if(window.crypto&&crypto.subtle){
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw));
+      return "s256:"+Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+  }catch(e){}
+  let h1=0x811c9dc5,h2=5381;const s=salt+":"+pw;
+  for(let i=0;i<s.length;i++){h1^=s.charCodeAt(i);h1=Math.imul(h1,16777619);h2=((h2*33)^s.charCodeAt(i))|0}
+  return "f:"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+function pwProblem(pw){
+  if(pw.length<8) return "Mật khẩu cần ít nhất 8 ký tự.";
+  if(!/[A-Za-z]/.test(pw)||!/\d/.test(pw)) return "Mật khẩu cần có cả chữ và số.";
+  return "";
+}
+function pwScore(pw){let s=0;if(pw.length>=8)s++;if(pw.length>=12)s++;if(/[A-Z]/.test(pw)&&/[a-z]/.test(pw))s++;if(/\d/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;return s}
+function startSession(email,name){
+  const u={email,name,auth:true};
+  setUser(u);if(!getUser())memUser=u;
+  chatView();
+}
+function gate(mode){
+  mode=mode||"login";
+  const reg=mode==="register";
+  const pwField=(id,ph,ac)=>`<div class="pw"><input id="${id}" type="password" placeholder="${ph}" autocomplete="${ac}"><button type="button" class="eye" data-t="${id}" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button></div>`;
+  app.innerHTML=`<section class="page"><div class="page-head"><a class="back" href="#/">← Về trang chủ</a>
+    <h2>Kết nối thông tin</h2><p>Không gian trao đổi dành riêng cho cộng đồng UEH.</p></div>
+    <div class="gate"><h3>${reg?"Tạo tài khoản UEH":"Đăng nhập"}</h3>
+    <p class="sub">Chỉ email <b>@st.ueh.edu.vn</b> hoặc <b>@ueh.edu.vn</b> mới được vào phòng chat.</p>
+    <div class="tabs"><button type="button" class="tab ${reg?"":"on"}" data-m="login">Đăng nhập</button><button type="button" class="tab ${reg?"on":""}" data-m="register">Đăng ký</button></div>
+    <div id="gateForm">
+      ${reg?`<label for="gName">Tên hiển thị</label><input id="gName" maxlength="30" placeholder="Ví dụ: Minh – K49" autocomplete="nickname">`:""}
+      <label for="gMail">Email UEH</label><input id="gMail" type="email" placeholder="ten@st.ueh.edu.vn" autocomplete="email">
+      <label for="gPw">Mật khẩu</label>${pwField("gPw",reg?"Ít nhất 8 ký tự, có chữ và số":"Nhập mật khẩu",reg?"new-password":"current-password")}
+      ${reg?`<div class="meter" id="gMeter"></div><label for="gPw2">Nhập lại mật khẩu</label>${pwField("gPw2","Nhập lại mật khẩu","new-password")}`:""}
+      <div class="err" id="gErr"></div>
+      <button class="btn" type="button" id="gBtn">${reg?"Đăng ký và vào phòng chat":"Đăng nhập"}</button>
+      <p class="hint">Bản demo: tài khoản lưu trong trình duyệt này, mật khẩu được mã hoá (SHA-256 + salt) trước khi lưu.</p>
+    </div></div></section>`;
+  const $=id=>document.getElementById(id);
+  const val=id=>{const el=$(id);return el?el.value:""};
+  app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>gate(b.dataset.m));
+  app.querySelectorAll(".eye").forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Hiện":"Ẩn"});
+  if(reg){$("gPw").addEventListener("input",()=>{
+    const v=$("gPw").value,s=pwScore(v);
+    $("gMeter").textContent=v?("Độ mạnh: "+(s<=2?"Yếu":s===3?"Trung bình":"Mạnh")):"";
+  })}
+  const go=async()=>{
+    const err=$("gErr"),btn=$("gBtn");
+    const mail=val("gMail").replace(/[\s​-‍﻿]/g,"").toLowerCase();
+    const pw=val("gPw");
+    err.textContent="";
+    if(!mail){err.textContent="Vui lòng nhập email UEH.";return}
+    if(!UEH_MAIL.test(mail)){err.textContent="Email \""+mail+"\" không phải email UEH (cần đuôi @st.ueh.edu.vn hoặc @ueh.edu.vn).";return}
+    if(!pw){err.textContent="Vui lòng nhập mật khẩu.";return}
+    btn.disabled=true;
+    try{
+      if(reg){
+        const name=val("gName").trim();
+        if(!name){err.textContent="Vui lòng nhập tên hiển thị.";return}
+        const prob=pwProblem(pw);
+        if(prob){err.textContent=prob;return}
+        if(pw!==val("gPw2")){err.textContent="Mật khẩu nhập lại không khớp.";return}
+        if(getAccounts()[mail]){err.textContent="Email này đã đăng ký. Hãy chuyển sang tab Đăng nhập.";return}
+        const salt=newSalt(),hash=await hashPw(pw,salt);
+        putAccount(mail,{name,salt,hash});
+        startSession(mail,name);
+      }else{
+        const now=Date.now(),f=fails[mail]||{n:0,until:0};
+        if(f.until>now){err.textContent="Nhập sai quá nhiều lần. Thử lại sau "+Math.ceil((f.until-now)/1000)+" giây.";return}
+        const acc=getAccounts()[mail];
+        if(!acc){err.textContent="Chưa có tài khoản cho email này. Hãy chuyển sang tab Đăng ký.";return}
+        const hash=await hashPw(pw,acc.salt);
+        if(hash!==acc.hash){
+          f.n++;let msg="Sai mật khẩu.";
+          if(f.n>=5){f.until=now+30000;f.n=0;msg="Sai mật khẩu 5 lần. Tạm khoá 30 giây."}
+          fails[mail]=f;err.textContent=msg;return;
+        }
+        fails[mail]={n:0,until:0};
+        startSession(mail,acc.name);
+      }
+    }finally{btn.disabled=false}
+  };
+  $("gBtn").onclick=go;
+  app.querySelectorAll("#gateForm input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}}));
+}
+function msgsKey(r){return "ucaco_msgs_"+r}
+const memMsgs={};   // dự phòng khi trình duyệt chặn localStorage
+const LS_OK=(()=>{try{localStorage.setItem("ucaco_t","1");localStorage.removeItem("ucaco_t");return true}catch(e){return false}})();
+function trySave(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+/* Lưu tin nhắn. Nếu đầy bộ nhớ trình duyệt thì gỡ nội dung các tệp cũ nhất cho đến khi lưu được. */
+function persist(r,list){
+  list=list.slice(-200);
+  if(!LS_OK||trySave(msgsKey(r),list)){memMsgs[r]=list;return {list,pruned:false}}
+  let pruned=false;
+  for(const m of list){
+    if(m.att&&m.att.data){
+      m.att.data=null;m.att.gone=true;pruned=true;
+      if(trySave(msgsKey(r),list)){memMsgs[r]=list;return {list,pruned}}
+    }
+  }
+  memMsgs[r]=list;return {list,pruned,failed:true};
+}
+function seed(r){
+  const m=load(msgsKey(r),memMsgs[r]||null);
+  if(m) return m;
+  const room=ROOMS.find(x=>x.id===r);
+  const first=[{u:"bot",name:"UCACO Bot",t:Date.now(),text:room.welcome||("Chào mừng bạn đến phòng "+room.name+"! Hãy giữ trao đổi lịch sự và hữu ích nhé.")}];
+  persist(r,first);return first;
+}
+
+/* ---- Đính kèm ảnh / tệp ---- */
+const MAX_FILE=1024*1024, MAX_ATT=5;
+function fmtSize(n){return n<1024?n+" B":n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(1)+" MB"}
+function readAsDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error||new Error("read"));r.readAsDataURL(f)})}
+function compressImage(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      const max=1000,k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+      const w=Math.max(1,Math.round(img.naturalWidth*k)),h=Math.max(1,Math.round(img.naturalHeight*k));
+      const c=document.createElement("canvas");c.width=w;c.height=h;
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",0.78));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("decode"))};
+    img.src=url;
+  });
+}
+async function makeAttachment(file){
+  if(/^image\/(jpeg|png|webp|gif|bmp)$/i.test(file.type)){
+    try{
+      const data=await compressImage(file);
+      const base=file.name.replace(/\.[^.]+$/,"")||"anh";
+      return {kind:"img",name:base+".jpg",size:Math.round(data.length*0.75),data};
+    }catch(e){/* không đọc được ảnh -> xử lý như tệp thường */}
+  }
+  if(file.size>MAX_FILE) throw new Error("Tệp \""+file.name+"\" nặng "+fmtSize(file.size)+", tối đa 1 MB.");
+  const data=await readAsDataURL(file);
+  return {kind:"file",name:file.name,size:file.size,data};
+}
+function attHtml(a){
+  if(!a) return "";
+  if(a.gone||!a.data||String(a.data).indexOf("data:")!==0) return `<div class="att gone">${esc(a.name)} <i>(đã gỡ để giải phóng bộ nhớ)</i></div>`;
+  if(a.kind==="img") return `<img class="att-img" alt="${esc(a.name)}" src="${esc(a.data)}">`;
+  const fn=esc(String(a.name).replace(/[\\/:*?"<>|]/g,"_").slice(0,80));
+  return `<a class="att file" download="${fn}" href="${esc(a.data)}"><span class="fi">${I_DOC}</span><span class="fm"><b>${esc(a.name)}</b><small>${fmtSize(a.size)} · Bấm để tải</small></span></a>`;
+}
+function openLight(src){
+  const d=document.createElement("div");d.className="lightbox";
+  const im=document.createElement("img");im.alt="";im.src=src;d.appendChild(im);
+  const close=()=>{d.remove();document.removeEventListener("keydown",k)};
+  const k=e=>{if(e.key==="Escape")close()};
+  d.onclick=close;document.addEventListener("keydown",k);document.body.appendChild(d);
+}
+
+/* ============ TRỢ LÝ UCACO (kênh Chung UEH) ============ */
+/* Dán địa chỉ máy chủ trung gian của bạn vào đây (xem ai-proxy-worker.js) để trợ lý trả lời bằng AI thật.
+   KHÔNG dán khoá API vào file này. Để trống = trợ lý chỉ trả lời tự động từ dữ liệu có sẵn trong ứng dụng. */
+const AI_ENDPOINT="";
+const AI_ROOM="chung";
+const AI_TIMEOUT=20000;
+let aiOn=false;
+const aiPending={};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+const AI_STOP=new Set(["la","va","o","the","nao","co","khong","cho","toi","minh","ban","oi","di","den","tu","cua","gi","nhu","duoc","hay","voi","nay","kia","bao","nhieu","dau","khi","nao","sao","thi","ma","da","se","can","muon","biet","hoi","xin","ai","bot"]);
+const AI_PHRASES=["co so","khu hoc tap","kho tai lieu","tai lieu","noi tu hoc","tu hoc","tu do","nha tro","ky tuc xa","ktx","ho tro","viec lam","di chuyen","xa stress","vui choi","an uong","ban do","tinh nguyen","tuyen dung","kinh nghiem","doanh nghiep","bus","o ghep","chat","nhom tro chuyen"];
+const AI_SYN=[["xe buyt","bus"],["xe bus","bus"],["buyt","bus"],["gui do","tu do"],["locker","tu do"],["thuc tap","tuyen dung"],["intern","tuyen dung"],["an gi","an uong"],["quan an","an uong"],["ca phe","an uong"],["cafe","an uong"],["phong tro","nha tro"],["o ghep","ho tro"],["thu vien","khu hoc tap"],["dia chi","co so"],["o dau","co so"],["hoc online","tai lieu"],["slide","tai lieu"],["de cuong","tai lieu"],["de thi","tai lieu"]];
+
+function aiKnowledge(){
+  const kb=[];
+  ORDER.forEach(k=>{const sec=SECTIONS[k];sec.items.forEach(it=>{
+    if(it.connect) return;
+    kb.push({sec:sec.title,t:it.t,d:it.d,more:it.more||[],title:norm(it.t),text:norm([sec.title,it.t,it.d,it.tag,(it.more||[]).join(" ")].join(" "))});
+  })});
+  return kb;
+}
+function aiContext(){
+  return aiKnowledge().map(x=>`Mục "${x.sec}" - ${x.t}: ${x.d}${x.more.length?" Chi tiết: "+x.more.join("; ")+".":""}`).join("\n");
+}
+function aiHistory(list){
+  return list.filter(m=>m.text).slice(-8).map(m=>({who:m.u==="bot"?"Trợ lý":"Thành viên",text:String(m.text).slice(0,300)}));
+}
+const hasPhrase=(text,ph)=>(" "+text+" ").indexOf(" "+ph+" ")>=0;
+function localAnswer(q){
+  const nq=norm(q);
+  const NOTE="\n\n(Trả lời tự động từ dữ liệu mẫu trong ứng dụng, bạn nên kiểm tra lại với nhà trường.)";
+  if(/^(xin chao|chao|hello|hi|alo|hey)\b/.test(nq)&&nq.split(" ").length<=4)
+    return "Chào bạn! Mình là trợ lý UCACO. Bạn có thể hỏi về cơ sở và địa chỉ, tài liệu học tập, bus, tủ đồ, ký túc xá, nhà trọ, việc làm hay chỗ ăn uống quanh trường.";
+  if(/\b(cam on|thanks|thank you)\b/.test(nq)) return "Không có gì! Cần thêm thông tin gì bạn cứ hỏi nhé.";
+  let qq=nq;
+  AI_SYN.forEach(([a,b])=>{if(hasPhrase(nq,a)||nq.indexOf(a)>=0) qq+=" "+b});
+  const phrases=AI_PHRASES.filter(ph=>hasPhrase(qq,ph));
+  const campus=nq.match(/\bco so ([a-z])\b/); if(campus) phrases.push("co so "+campus[1]);
+  const toks=qq.split(" ").filter(w=>w.length>=2&&!AI_STOP.has(w));
+  const scored=aiKnowledge().map(it=>{
+    let sc=0;const words=new Set(it.text.split(" ")),tw=new Set(it.title.split(" "));
+    phrases.forEach(ph=>{if(hasPhrase(it.title,ph))sc+=4;else if(hasPhrase(it.text,ph))sc+=2});
+    toks.forEach(w=>{if(tw.has(w))sc+=2;else if(words.has(w))sc+=1});
+    return {it,sc};
+  }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+  if(!scored.length||scored[0].sc<3)
+    return "Mình chưa có thông tin về câu hỏi này trong dữ liệu của ứng dụng. Bạn thử hỏi về: cơ sở và địa chỉ, tài liệu học tập, bus, tủ đồ, ký túc xá, nhà trọ, việc làm. Với thông tin chính thức, bạn nên liên hệ phòng ban của trường.";
+  const best=scored[0].it;
+  let out=best.d+"\nXem thêm trong mục \""+best.sec+"\", phần \""+best.t+"\".";
+  const next=scored.find(x=>x.it!==best&&x.sc>=scored[0].sc-1&&x.sc>=3);
+  if(next) out+="\nBạn cũng có thể xem: \""+next.it.t+"\" (mục \""+next.it.sec+"\").";
+  return out+NOTE;
+}
+async function fetchAI(q,hist){
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),AI_TIMEOUT);
+  try{
+    const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({question:q,history:hist,context:aiContext()}),signal:ctrl.signal});
+    if(!r.ok) throw new Error("http "+r.status);
+    const j=await r.json();
+    const a=String((j&&j.answer)||"").trim();
+    if(!a) throw new Error("empty");
+    return {text:a.slice(0,2000),kind:"ai"};
+  }finally{clearTimeout(to)}
+}
+async function runBot(room,q,hist){
+  aiPending[room]=(aiPending[room]||0)+1;drawFeed();
+  let res=null,failed=false;
+  try{
+    if(AI_ENDPOINT){try{res=await fetchAI(q,hist)}catch(e){failed=true}}
+    if(!res){await sleep(450+Math.random()*350);res={text:localAnswer(q),kind:"local"}}
+  }finally{aiPending[room]=Math.max(0,(aiPending[room]||1)-1)}
+  const list=seed(room);
+  list.push({u:"bot",name:"Trợ lý UCACO",t:Date.now(),text:res.text,bot:res.kind,failed:failed});
+  persist(room,list);
+  drawFeed();
+}
+const aiNoteText=()=>AI_ENDPOINT
+  ?"Khi dùng trợ lý AI, câu hỏi và vài tin nhắn gần nhất (không kèm tên) được gửi tới máy chủ AI để trả lời."
+  :"Trợ lý hiện trả lời tự động từ dữ liệu có sẵn trong ứng dụng, chưa kết nối mô hình AI.";
+
+function chatView(){
+  const u=getUser();
+  const roomBtns=ROOMS.map(r=>`<button class="room ${r.id===curRoom?'on':''}" data-r="${r.id}">${r.name}</button>`).join("");
+  const cur=ROOMS.find(r=>r.id===curRoom);
+  app.innerHTML=`<section class="page"><div class="page-head"><a class="back" href="#/">← Về trang chủ</a>
+    <h2>Kết nối thông tin</h2><p>Phòng chat dành riêng cho email UEH.</p></div>
+    <div class="room-wrap"><aside class="rooms"><div class="me">Đã đăng nhập:<br><b>${esc(u.name)}</b><br>${esc(u.email)}</div>
+      ${roomBtns}<button class="room out" id="logout">Đăng xuất</button></aside>
+      <div class="chatcol" id="chatcol"><h4>${cur.name}${cur.desc?`<small>${esc(cur.desc)}</small>`:""}</h4><div class="feed" id="feed"></div>
+      <div class="attprev" id="attPrev"></div>
+      <div class="attnote" id="attNote" role="status"></div>
+      <div class="composer" id="composer">
+        <button class="iconbtn" type="button" id="btnImg" title="Gửi hình ảnh" aria-label="Gửi hình ảnh">${I_IMG}</button>
+        <button class="iconbtn" type="button" id="btnFile" title="Gửi tệp (tối đa 1 MB)" aria-label="Gửi tệp">${I_CLIP}</button>
+        ${cur.id===AI_ROOM?`<button class="aibtn" type="button" id="btnAI" aria-pressed="${aiOn}" title="Trợ lý UCACO sẽ trả lời tin nhắn bạn gửi">Hỏi AI</button>`:""}<input id="msgIn" maxlength="500" placeholder="${cur.id===AI_ROOM&&aiOn?"Đặt câu hỏi cho trợ lý UCACO...":"Nhập tin nhắn..."}" autocomplete="off"><button class="btn" type="button" id="sendBtn">Gửi</button></div>
+      <input type="file" id="fImg" accept="image/*" multiple hidden><input type="file" id="fFile" multiple hidden>
+      <p class="disclaimer">${cur.id===AI_ROOM?aiNoteText()+" ":""}Bản demo: tin nhắn, ảnh và tệp lưu trong trình duyệt này. Ảnh được nén tự động, tệp tối đa 1 MB, mỗi lần gửi tối đa 5 tệp. Khi triển khai thật cần máy chủ và xác minh email UEH.</p></div></div></section>`;
+  const $=id=>document.getElementById(id);
+  let pending=[],busy=false;
+  const note=t=>{const n=$("attNote");if(n)n.textContent=t||""};
+  const renderPrev=()=>{
+    const box=$("attPrev");if(!box)return;
+    box.style.display=pending.length?"flex":"none";
+    box.innerHTML=pending.map((a,i)=>`<div class="chip">${a.kind==="img"?`<img src="${esc(a.data)}" alt="">`:I_DOC}<span>${esc(a.name)}<small>${fmtSize(a.size)}</small></span><button type="button" data-i="${i}" aria-label="Bỏ tệp">✕</button></div>`).join("");
+    box.querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{pending.splice(+b.dataset.i,1);renderPrev()});
+  };
+  const addFiles=async files=>{
+    files=Array.from(files||[]);if(!files.length)return;
+    const room=MAX_ATT-pending.length;
+    if(room<=0){note("Mỗi lần gửi tối đa "+MAX_ATT+" tệp.");return}
+    busy=true;note("Đang xử lý tệp...");
+    const errs=[];
+    for(const f of files.slice(0,room)){
+      try{pending.push(await makeAttachment(f))}catch(e){errs.push(e.message)}
+    }
+    if(files.length>room) errs.push("Chỉ nhận tối đa "+MAX_ATT+" tệp mỗi lần gửi.");
+    busy=false;renderPrev();note(errs.join(" "));
+  };
+  app.querySelectorAll("button.room[data-r]").forEach(b=>b.onclick=()=>{curRoom=b.dataset.r;chatView()});
+  $("logout").onclick=()=>{setUser(null);gate()};
+  const send=()=>{
+    if(busy){note("Đang xử lý tệp, đợi một chút...");return}
+    const inp=$("msgIn"),v=inp.value.trim();
+    if(!v&&!pending.length)return;
+    const list=seed(curRoom),base={u:u.email,name:u.name},hist=aiHistory(list);
+    if(pending.length) pending.forEach((a,i)=>list.push({u:base.u,name:base.name,t:Date.now()+i,text:i===0?v:"",att:a}));
+    else list.push({u:base.u,name:base.name,t:Date.now(),text:v});
+    const r=persist(curRoom,list);
+    pending=[];inp.value="";renderPrev();drawFeed();
+    note(r.pruned?"Bộ nhớ trình duyệt đã đầy nên các tệp cũ nhất bị gỡ nội dung để lưu tin mới.":"");
+    const mention=/^@(ai|bot)\b/i.test(v);
+    if(curRoom===AI_ROOM&&v&&(aiOn||mention)){
+      const q=v.replace(/^@(ai|bot)\b[:,]?\s*/i,"").trim()||v;
+      if(aiPending[curRoom]>0) note("Trợ lý đang trả lời câu trước, hãy đợi một chút.");
+      else runBot(curRoom,q,hist);
+    }
+  };
+  $("sendBtn").onclick=send;
+  $("msgIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();send()}});
+  $("btnImg").onclick=()=>$("fImg").click();
+  $("btnFile").onclick=()=>$("fFile").click();
+  if($("btnAI")) $("btnAI").onclick=()=>{
+    aiOn=!aiOn;$("btnAI").setAttribute("aria-pressed",String(aiOn));
+    $("msgIn").placeholder=aiOn?"Đặt câu hỏi cho trợ lý UCACO...":"Nhập tin nhắn...";$("msgIn").focus();
+  };
+  [$("fImg"),$("fFile")].forEach(inp=>inp.onchange=()=>{addFiles(inp.files);inp.value=""});
+  $("msgIn").addEventListener("paste",e=>{
+    const fs=Array.from((e.clipboardData&&e.clipboardData.files)||[]);
+    if(fs.length){e.preventDefault();addFiles(fs)}
+  });
+  const col=$("chatcol");
+  ["dragenter","dragover"].forEach(ev=>col.addEventListener(ev,e=>{e.preventDefault();col.classList.add("drag")}));
+  ["dragleave","drop"].forEach(ev=>col.addEventListener(ev,e=>{e.preventDefault();col.classList.remove("drag")}));
+  col.addEventListener("drop",e=>addFiles(e.dataTransfer&&e.dataTransfer.files));
+  $("feed").onclick=e=>{const im=e.target.closest&&e.target.closest(".att-img");if(im)openLight(im.src)};
+  renderPrev();drawFeed();
+}
+function drawFeed(){
+  const feed=document.getElementById("feed"); if(!feed) return;
+  const u=getUser(), list=seed(curRoom);
+  let html=list.map(m=>{
+    const t=new Date(m.t).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+    const who=m.bot==="ai"?"Trợ lý UCACO · AI":m.bot==="local"?"Trợ lý UCACO · trả lời tự động":esc(m.name);
+    const warn=m.failed?`<div class="botnote">Không kết nối được máy chủ AI nên đây là trả lời từ dữ liệu có sẵn.</div>`:"";
+    return `<div class="bubble ${m.u===u.email?'me':''} ${m.u==="bot"?'bot':''}"><small>${who} · ${t}</small>${m.text?`<div class="txt">${esc(m.text)}</div>`:""}${attHtml(m.att)}${warn}</div>`}).join("");
+  if(aiPending[curRoom]>0) html+=`<div class="bubble bot typing" role="status"><small>Trợ lý UCACO</small><div class="txt">Đang soạn câu trả lời...</div></div>`;
+  feed.innerHTML=html;
+  feed.scrollTop=feed.scrollHeight;
+}
+window.addEventListener("storage",()=>{if(document.getElementById("feed"))drawFeed()});  // cập nhật giữa các tab
+
+/* ============ ROUTER ============ */
+function route(){
+  const parts=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  const k=parts[0];
+  if(k==="ketnoi"){renderNav("ketnoi");connect()}
+  else if(SECTIONS[k]&&parts[1]!==undefined){renderNav(k);detail(k,parseInt(parts[1],10))}
+  else if(SECTIONS[k]){renderNav(k);page(k)}
+  else{renderNav(null);home()}
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
